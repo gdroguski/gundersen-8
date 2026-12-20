@@ -3,8 +3,8 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25307925-007ec6)](https://doi.org/10.5281/zenodo.25307925) [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8544--3373-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8544-3373) [![Palomar Registry](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000314.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314&version=1)
 
 **Author:** Grzegorz Roguski ([ORCID `0009-0005-8544-3373`](https://orcid.org/0009-0005-8544-3373) · `g.d.roguski@gmail.com`)  
-**Paper:** [`paper/gundersen_8.pdf`](paper/gundersen_8.pdf) ([LaTeX source](paper/gundersen_8.tex)) · [Zenodo `v1.0.2` (`10.5281/zenodo.25308116`)](https://doi.org/10.5281/zenodo.25308116)  
-**Lean 4 Formalization:** [`lean-standalone/`](lean-standalone/) (self-contained `Mathlib` `v4.35.0` package, **100% unconditional**, `0` `sorry` · [Palomar Registry `PALOMAR-2026-12-19-000314`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314&version=1) · [dual-kernel + `Comparator` run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50312890744) · [repo CI run](https://github.com/gdroguski/gundersen-8/actions/runs/49919604877)) · [`verification/`](verification/) (reproducible Python symbolic & character checks)
+**Paper:** [`paper/gundersen_8.pdf`](paper/gundersen_8.pdf) ([LaTeX source](paper/gundersen_8.tex)) · [Release v1.0.3](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3) · [Zenodo archive](https://doi.org/10.5281/zenodo.25307925)\
+**Lean 4 Formalization:** [`lean-standalone/`](lean-standalone/) (self-contained `Mathlib` `v4.35.0` package, **unconditional proofs**, no `sorry` in the proof modules · [Palomar Registry `PALOMAR-2026-12-19-000314`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314&version=1) · [dual-kernel + `Comparator` run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50312890744) · [repo CI run](https://github.com/gdroguski/gundersen-8/actions/runs/49919604877)) · [`verification/`](verification/) (reproducible Python symbolic & character checks)
 
 ---
 
@@ -27,14 +27,14 @@ This repository contains the manuscript, standalone Lean 4 formal proof, and Pyt
 
 ## Summary of Main Results
 
-**Every theorem in both the manuscript and the Lean 4 package is 100% unconditional.**
+The results are unconditional. The final column distinguishes the written proofs from the parts checked in Lean.
 
 | Reference | Result | External Input | Lean 4 Status |
 | :--- | :--- | :--- | :--- |
 | **Theorem 1.1 & Appendix B** (§1, App. B) | **Affirmative solution to Gundersen's Question at $n = 8$:** Explicit nonconstant meromorphic functions $f, g, h$ on $\mathbb{C}$ satisfying $f^8 + g^8 + h^8 = 1$, via the smooth quadric intersection $E_\theta \subset S$ and $y^2 = x^3 - 59x + 138$. | **None (Unconditional)** | **Global meromorphic existence on $\mathbb{C}$** (`Gundersen8.meromorphic_eight`, `meromorphic_eight_regular_witness`), plus octic containment / Jacobian gradient certificate (`quadrics_and_gradients`) and Weierstrass affine certificate (`weierstrass_octic_and_distinct_points`; `0` `sorry`); projective complete-intersection, connectedness, genus, double periodicity, and linear independence of $f^8, g^8, h^8$ in manuscript (§1) |
 | **Theorem 1.2** (§§2–4) | **Classification of minimal torus solutions:** Common pole count on a torus satisfies $D = 4$ or $D \ge 7$; $S(\mathbb{C})$ contains **exactly $384$** integral genus $1$ quartics, all smooth in one $\mathcal{G}$-orbit with $j = 11090466/2401$. | **None (Unconditional)** | Written geometry (§§2–4) + **Lean kernel check** of the 175-character forcing bound (`Octic.character_inequality`, `0` `sorry`) |
 | **Corollary 4.1** (§4) | **Abelian point obstruction:** Any number field $K$ with a point on one of the $384$ quartics satisfies $2^{1/4} \in K(\mu_{16})$; hence none has a $\mathbb{Q}^{\mathrm{ab}}$-rational point. | **None (Unconditional)** | Manuscript (§4; extends $\mathbb{Q}$-case of `10.5281/zenodo.25206448`) |
-| **Corollary 5.1 & Proposition 5.2** (§5) | **Meromorphic structure & $48$-vertex avoidance:** Algebraically degenerate solutions factor as $p \circ u$ ($u$ entire, order $2\deg u$ for polynomials); arbitrary meromorphic solutions have common simple poles and avoid all $48$ coordinate vertices $\lbrace X_i = X_j = 0 \rbrace \cap S$ outside $Z(\Omega_8)$, where $N(r, 1/\Omega_8) = S(r, \phi)$. | **None (Unconditional)** | Manuscript (§5) + SymPy evaluation $\Omega_8 = 28672\,\mathrm{i}\,\beta^4\eta^2$ (`verification/check_octic.py`) |
+| **Corollary 5.1 & Proposition 5.2** (§5) | **Meromorphic structure & $48$-vertex avoidance:** Algebraically degenerate solutions factor as $p \circ u$ ($u$ entire, order $2\deg u$ for polynomials); arbitrary meromorphic solutions have common simple poles and avoid all $48$ coordinate vertices $\lbrace X_i = X_j = 0 \rbrace \cap S$ outside $Z(\Omega_8)$, where $N(r, 1/\Omega_8) = S(r, \phi)$. | **None (Unconditional)** | Manuscript (§5) + SymPy identity $\Omega_8 = 28672\,\mathrm{i}\,\beta^4$ (`verification/check_octic.py`) |
 | **Theorem A.1** (Appendix A) | **Exclusion of degree six:** $S(\mathbb{C})$ contains no integral curve of degree $6$ and geometric genus $1$ (both double-sign and single-sign stabilizers excluded, including singular sextics). | **None (Unconditional)** | Written geometry (App. A) + **Lean kernel check** of all six character bounds `(D1)`, `(D2)`, `(S1)`–`(S4)` (`Octic.sextic_character_bounds`, `0` `sorry`) |
 
 ### The Construction in Five Lines
@@ -52,7 +52,7 @@ By Newton's identity, both $a^8 + b^8$ and $c^8 + d^8$ equal $2a^4 b^4 - 4\theta
 ```text
 gundersen-8/
 ├── paper/
-│   ├── gundersen_8.pdf                 # Typeset manuscript (15 pages, with TOC & hyperlinks)
+│   ├── gundersen_8.pdf                 # Typeset manuscript (16 pages, with TOC & hyperlinks)
 │   └── gundersen_8.tex                 # Self-contained AMS-LaTeX source
 ├── lean-standalone/                    # Self-contained Lean 4.35.0 + pure Mathlib package (Palomar-ready)
 │   ├── lean-toolchain                  # leanprover/lean4:v4.35.0
@@ -110,7 +110,7 @@ cd lean-standalone
 lake exe cache get
 lake build
 ```
-Every theorem uses only the standard axioms `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `native_decide`). See [`lean-standalone/README.md`](lean-standalone/README.md) for clean proof replay (`REPLAY=1 EXTERNAL=1 ./verify.sh`, transcript in [`verified.txt`](lean-standalone/verified.txt), `48,759` declarations verified by `con-ron`) and local multi-kernel comparison (`./compare-local.sh --trusted-local`, transcript in [`comparison.txt`](lean-standalone/comparison.txt)). Public sandboxed verification checking [`Challenge.lean`](lean-standalone/Challenge.lean) against [`Solution.lean`](lean-standalone/Solution.lean) with `Comparator` (`bubblewrap v0.12.0`) and the independent Lean kernels `con-ron` (`48,773` declarations) and `nanoda` is available at:
+The four placeholders in the separate specification `Challenge.lean` are not imported by the solution. The proof modules use only the standard axioms `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `native_decide`). See [`lean-standalone/README.md`](lean-standalone/README.md) for clean proof replay (`REPLAY=1 EXTERNAL=1 ./verify.sh`, transcript in [`verified.txt`](lean-standalone/verified.txt), `48,759` declarations verified by `con-ron`) and local multi-kernel comparison (`./compare-local.sh --trusted-local`, transcript in [`comparison.txt`](lean-standalone/comparison.txt)). Public sandboxed verification checking [`Challenge.lean`](lean-standalone/Challenge.lean) against [`Solution.lean`](lean-standalone/Solution.lean) with `Comparator` (`bubblewrap v0.12.0`) and the independent Lean kernels `con-ron` (`48,773` declarations) and `nanoda` is available at:
 * **Official Palomar Registry record:** [`PALOMAR-2026-12-19-000314`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314&version=1) ([canonical JSON](https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000314-v1.json) · [`PalomarSubmission` verification run `#50312890744`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50312890744))
 * **Repository preflight workflow run (at `2a2e47c`):** [`gdroguski/gundersen-8` run `#49919604877`](https://github.com/gdroguski/gundersen-8/actions/runs/49919604877)
 
@@ -126,17 +126,17 @@ python3 -EB verification/check_six.py
 
 ## Citation
 
-The BibTeX entry below cites the archived `v1.0.2` release ([`CITATION.cff`](CITATION.cff) also records the version-independent Concept DOI [`10.5281/zenodo.25307925`](https://doi.org/10.5281/zenodo.25307925)):
+The [release page](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3) identifies this revision. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25307925) resolves to the latest archived release. For a citation pinned to a single archive, use its version DOI from Zenodo.
 
 ```bibtex
 @misc{roguski2026gundersen8,
   author       = {Roguski, Grzegorz},
   title        = {Elliptic solutions at exponent eight and the 384 quartics on the {F}ermat octic},
-  version      = {v1.0.2},
+  version      = {v1.0.3},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25308116},
-  url          = {https://doi.org/10.5281/zenodo.25308116}
+  doi          = {10.5281/zenodo.25307925},
+  url          = {https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3}
 }
 ```
 

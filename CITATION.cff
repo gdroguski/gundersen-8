@@ -2,6 +2,8 @@ cff-version: "1.2.0"
 title: "Elliptic solutions at exponent eight and the 384 quartics on the Fermat octic"
 message: "Please cite this project and specify the release or commit you used."
 type: software
+version: "v1.0.3"
+date-released: 2026-12-20
 authors:
   - family-names: Roguski
     given-names: Grzegorz
@@ -14,9 +16,6 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25307925"
     description: "Zenodo Concept DOI (resolves to the latest version)"
-  - type: doi
-    value: "10.5281/zenodo.25308116"
-    description: "Zenodo version DOI (v1.0.2)"
 keywords:
   - "Gundersen's question"
   - "Fermat octic surface"

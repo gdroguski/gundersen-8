@@ -92,9 +92,10 @@ print("The binary Wronskian, four root symmetries and six cross-ratios check out
 
 # Verify the untwisted Wronskian 2-jet invariant Omega_8 (Section 5, Proposition 5.2)
 # on the Weierstrass model: x = wp(z), y = wp'(z)/2 => x' = 2y, y' = 3x^2 - 59.
-# In the notation of eq. (1.3): a = -8P = U0, b_coord = b^4 Q = U3,
+# In the notation of equation (3): a = -8P = U0, b_coord = b^4 Q = U3,
 # c_coord = U1, d_coord = U2, and (f, g, h) = (a/d_coord, b_coord/d_coord, eta*c_coord/d_coord)
-# with eta^8 = -1, so Omega_8 = W(f^8, g^8, h^8) / (f g h)^6 = eta^2 W(a^8, b_coord^8, c_coord^8) / (a b_coord c_coord d_coord)^6.
+# with eta^8 = -1. The homogeneous invariant is W(a^8, b_coord^8, c_coord^8) / (a b_coord c_coord d_coord)^6.
+# The affine W(f^8, g^8, h^8)/(f g h)^6 is eta^2 times that invariant.
 def red_ell(expr):
     p_eb = s.Poly(s.expand(expr), y, b)
     out = s.Integer(0)
@@ -113,16 +114,17 @@ A8, B8, C8 = red_ell(U0**8), red_ell(U3**8), red_ell(U1**8)
 A8_1, B8_1, C8_1 = deriv_z(A8), deriv_z(B8), deriv_z(C8)
 A8_2, B8_2, C8_2 = deriv_z(A8_1), deriv_z(B8_1), deriv_z(C8_1)
 den6 = red_ell((U0 * U3 * U1 * U2)**6)
-for x_val in (0, 2):
-    W_val = red_ell(s.Matrix([
-        [A8.subs(x, x_val), B8.subs(x, x_val), C8.subs(x, x_val)],
-        [A8_1.subs(x, x_val), B8_1.subs(x, x_val), C8_1.subs(x, x_val)],
-        [A8_2.subs(x, x_val), B8_2.subs(x, x_val), C8_2.subs(x, x_val)],
-    ]).det()).subs(x, x_val)
-    d_val = den6.subs(x, x_val)
-    assert d_val != 0
-    assert s.expand(red_ell(W_val - 28672 * I * b**4 * d_val).subs(x, x_val)) == 0
-print("The untwisted Wronskian 2-jet evaluates to Omega_8 = 28672 * i * beta^4 * eta^2.")
+# Verify the identity in the full coordinate ring, without sampling x.
+W_hom = s.Matrix([
+    [A8, B8, C8],
+    [A8_1, B8_1, C8_1],
+    [A8_2, B8_2, C8_2],
+]).det()
+assert den6 != 0
+assert red_ell(W_hom - 28672 * I * b**4 * den6) == 0
+# A scalar eta on h contributes eta^8 in the Wronskian and eta^6 in the denominator.
+assert s.cancel(eta**(-2) * eta**8 / eta**6) == 1
+print("Homogeneous Omega_8 = 28672 * i * beta^4, affine quotient = eta^2 * Omega_8.")
 
 # Verify the rational duplication polynomial identities of Appendix B.
 D_dup = 3*x**4 - 354*x**2 + 1656*x - 3481
@@ -132,4 +134,5 @@ assert s.expand(s.diff(D_dup, x) - 12*R) == 0
 assert s.simplify(s.diff(R_dup, x) - dR_dup) == 0
 assert s.simplify(dR_dup**2 * R - 4 * R.subs(x, R_dup)) == 0
 assert s.gcd(D_dup, R*(x-6)*(x+1)) == 1
+assert s.expand((3*x**2-236)*D_dup + (-9*x**3+1239*x-3726)*R) == 307328
 print("The rational duplication identities of Appendix B check out.")
