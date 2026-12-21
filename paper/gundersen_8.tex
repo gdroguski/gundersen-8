@@ -37,14 +37,14 @@
 
 \author{Grzegorz Roguski}
 \email{g.d.roguski@gmail.com}
-\date{December 16, 2026. Revised December 20, 2026 (v1.0.3)}
+\date{December 16, 2026. Revised December 21, 2026 (v1.0.4)}
 \subjclass[2020]{Primary 30D35, 14J29; Secondary 14H52, 14C22, 33E05}
 \keywords{Gundersen's question, Fermat octic surface, meromorphic solutions, elliptic functions, elliptic normal quartics, Nevanlinna theory, Lean 4}
 
 \begin{document}
 
 \begin{abstract}
-We exhibit three nonconstant elliptic functions on $\C$ whose eighth powers sum to one, answering affirmatively the exponent-eight case of an open question of Gundersen and attaining Cartan's classical upper bound $n\le 8$ for meromorphic solutions of $f^n+g^n+h^n=1$. On any common complex torus, the minimum number of poles of each function is four. We classify all solutions attaining this minimum by proving that the complex Fermat octic surface $S=\{a^8+b^8=c^8+d^8\}\subset\PP^3_{\C}$ contains \emph{exactly} $384$ integral quartics of geometric genus one, all smooth and forming one orbit under coordinate symmetries; the decisive step forces a double-sign symmetry via a Galois-twisted average over primitive N\'eron--Severi characters. None of the $384$ curves admits a point over the maximal abelian extension $\Q^{\mathrm{ab}}$. We further exclude common pole degrees five and six (so the next possible common pole count on a torus is at least seven), describe all algebraically degenerate meromorphic solutions of image degree at most six, and show via the untwisted Wronskian $2$-jet invariant $\Omega_8$ that for \emph{every} nonconstant meromorphic solution at $n=8$, outside a zero set of counting function $S(r,\phi)$, all zeros are simple and disjoint, all poles are common simple poles, and all $48$ Fermat coordinate vertices $\{X_i=X_j=0\}\cap S$ are avoided. Finally, we accompany the existence theorem with an unconditional, self-contained Lean~4 formal proof on the complex plane via analytic continuation of a rational duplication contraction.
+We construct three nonconstant elliptic functions $f,g,h$ on $\C$ satisfying $f^8+g^8+h^8=1$. This answers the exponent-eight case of Gundersen's question and attains Cartan's upper bound for meromorphic solutions. The construction uses the intersection of two explicit quadrics on the Fermat octic $a^8+b^8=c^8+d^8$. On a common complex torus the three pole divisors coincide and are reduced. Their minimum degree is four, and degrees five and six do not occur. We classify the minimizing solutions by showing that the surface contains exactly $384$ integral quartics of geometric genus one. They are smooth, form one orbit under coordinate symmetries and have no points over the maximal abelian extension of $\Q$. The classification uses a Galois action on the primitive N\'eron--Severi characters. We also describe the algebraically degenerate solutions of image degree at most six. For any solution in three nonconstant meromorphic functions, a Wronskian shows that outside a set of small counting function the zeros are simple and disjoint, the poles are common and simple, and the associated curve avoids all $48$ coordinate vertices. A separate Lean~4 proof establishes meromorphic existence on $\C$ by analytic continuation using the duplication map.
 \end{abstract}
 
 \maketitle
@@ -59,7 +59,7 @@ Gundersen \cite[Question~3.1, numbered~3.3 in the preprint]{G} asks whether the 
 \begin{equation}\label{eq:question}
   f^n + g^n + h^n \;=\; 1
 \end{equation}
-admits a solution in three nonconstant meromorphic functions on $\C$ for $n=7$ or $n=8$. The question concerns each exponent separately; meromorphic solutions were constructed for $n\le 6$ (culminating in Gundersen's elliptic example at $n=6$), whereas nonexistence for $n\ge 9$ follows classically from Cartan's second main theorem (for the history see \cite[Update~2.26]{HL}). Here we settle the threshold case $n=8$ affirmatively, leaving $n=7$ as the sole remaining open exponent for meromorphic functions.
+admits a solution in three nonconstant meromorphic functions on $\C$ for $n=7$ or $n=8$. The question concerns each exponent separately; meromorphic solutions were constructed for $n\le 6$ (culminating in Gundersen's elliptic example at $n=6$), whereas nonexistence for $n\ge 9$ follows classically from Cartan's second main theorem (for the history see \cite[Update~2.26]{HL}). We answer the question affirmatively for $n=8$. Our argument leaves the case $n=7$ open.
 
 \begin{theorem}[Affirmative solution at exponent eight]\label{th:ex}
 Fix $\theta^4=2$ and $\eta^8=-1$. The two quadrics
@@ -120,7 +120,7 @@ On the smooth projective cubic with origin $O$ at infinity, $a,b,c,d$ are global
 
 \subsection{The classification problem}\label{subsec:class}
 
-The quadric intersection \eqref{eq:pair} and its meromorphic consequence were announced in \cite[paragraph preceding Theorem~1.5]{R}, where the Galois action on $\NS(S)$ was used to exclude $\Q$-defined nonplanar elliptic space quartics on $S$. Here we classify \emph{all} elliptic quartics on $S$ over $\C$ and establish a gap above degree four.
+The quadric intersection \eqref{eq:pair} and its meromorphic consequence were announced in \cite[\S1, paragraph preceding Theorem~1.6]{R}, where the Galois action on $\NS(S)$ was used to exclude $\Q$-defined nonplanar elliptic space quartics on $S$. Here we classify \emph{all} elliptic quartics on $S$ over $\C$ and establish a gap above degree four.
 
 For a solution $(f,g,h)$ on a common complex torus $T=\C/\Lambda$, let $D$ be the degree of the pointwise maximum of the three pole divisors on $T$. Let $\mathcal{G}$ denote the automorphism group of $S$ generated by multiplying each coordinate by an eighth root of unity and permuting the four coordinates (in the split model $S$, permutations exchanging coordinates across the two sides carry $\mu_{16}$ sign factors obtained by conjugating the all-plus Fermat octic).
 
@@ -187,7 +187,7 @@ Let $H$ be the hyperplane class on $S$, and let $G=\mu_8^4/\mu_8$ act diagonally
   \alpha \in \{1,\dots,7\}^4,\qquad
   \sum_{j=0}^3 [u\alpha_j]_8 \;=\; 16 \quad (u=1,3,5,7),
 \end{equation}
-where $[x]_8\in\{0,\dots,7\}$ denotes the least nonnegative residue modulo $8$, and $G$ acts via $(z_j)\mapsto\prod_{j=0}^3 z_j^{\alpha_j}$. Characters admitting an \emph{opposite pair} ($\alpha_j+\alpha_k=8$ for some $j\ne k$), together with $H$, span the subspace generated by the $192$ lines on $S$; compare also \cite[Proposition~6.3(ii)]{GS} and \cite[Example~5.9]{J}.
+where $[x]_8\in\{0,\dots,7\}$ denotes the least nonnegative residue modulo $8$, and $G$ acts via $(z_j)\mapsto\prod_{j=0}^3 z_j^{\alpha_j}$. Characters admitting an \emph{opposite pair} ($\alpha_j+\alpha_k=8$ for some $j\ne k$), together with $H$, span the subspace generated by the $192$ lines on $S$; see also \cite[Proposition~6.3(ii)]{GS} and \cite[Example~5.9]{J}.
 
 \begin{lemma}[Galois sign on primitive characters]\label{lem:sigma}
 Let $\sigma\in\operatorname{Aut}(\C)$ fix $\Q(\mu_{16})$ and send $\theta\mapsto -\theta$ ($\theta^4=2$). Under the induced $\C$-linear action on $\NS(S)_{\C}=\NS(S)_{\Q}\otimes_{\Q}\C$, $\sigma$ acts by $+1$ on the span of the lines and by $-1$ on every remaining character eigenspace.
@@ -256,7 +256,7 @@ Notice that in the third row the two equal-parity pairs have sums $\equiv 2\pmod
 which rearranges to $3\delta\ge m(8-m)$.
 \end{proof}
 
-Observe that any diagonal transformation $g\in G$ preserving $C$ acts freely on its normalization $\widetilde{C}$ unless $g=1$: it commutes with the powered map $[s_0^8:s_1^8:s_2^8:s_3^8]$, which is locally injective by Lemma~\ref{lem:wr} and generically $1$-to-$1$ onto its image modulo $G$ because $C$ meets the open coordinate torus. Consequently $|\operatorname{Stab}_G(C)|$ divides $m$ (as it acts freely on each reduced degree-$m$ coordinate zero divisor).
+The diagonal stabilizer of $C$ acts freely on its normalization $\widetilde{C}$. Indeed, each of its elements $g$ preserves the powered map $[s_0^8:s_1^8:s_2^8:s_3^8]$. At a fixed point, local injectivity of this map by Lemma~\ref{lem:wr} would force $g$ to act identically on a neighborhood and hence on the entire normalization. A point with all four coordinates nonzero has trivial stabilizer in $G$, so $g=1$. Consequently $|\operatorname{Stab}_G(C)|$ divides $m$ (as it acts freely on each reduced degree-$m$ coordinate zero divisor).
 
 By Castelnuovo's arithmetic genus bound for nondegenerate integral space curves \cite[eq.~(1), $r=3$]{DM}, $p_a(C)\le\lfloor(m-2)^2/4\rfloor$.
 \begin{itemize}
@@ -301,7 +301,7 @@ The projective diagonal group $G=\mu_8^4/\mu_8$ has order $8^3=512$. Scaling the
 \[
   1 \;=\; b_0^2 \;=\; c_0 d_0,\qquad c_0^2 \;=\; d_0^2 \;=\; b_0.
 \]
-This defines a cyclic stabilizer of order $4$ generated by $(1,-1,\ii,-\ii)$ ($c_0\in\mu_4$), whose unique involution $(1,1,-1,-1)$ canonically records the coordinate partition $\{a,b\}\mid\{c,d\}$. Thus the given partition yields $512/4=128$ distinct smooth quartics, and the three partitions of $\{a,b,c,d\}$ into two pairs are pairwise disjoint and permuted transitively by $\mathcal{G}$, giving $3\times 128 = 384$ curves in total.
+This defines a cyclic stabilizer of order $4$ generated by $(1,-1,\ii,-\ii)$ ($c_0\in\mu_4$), whose unique involution $(1,1,-1,-1)$ canonically records the coordinate partition $\{a,b\}\mid\{c,d\}$. Thus the given partition yields $512/4=128$ distinct smooth quartics, and the three partitions give disjoint sets of curves permuted transitively by $\mathcal{G}$. This gives $3\times 128 = 384$ curves in total.
 
 Finally, \eqref{eq:deg} combined with $m\ge 4$, the exclusion of $m=5$ in Section~\ref{sec:force}, and the exclusion of $m=6$ in Appendix~\ref{app:six} (which rules out both $D=6=6\cdot 1$ and $D=6$ as a cover since $m\ge 4$ leaves only $\deg(T\to\widetilde{C})=1$ for $D\le 7$) proves that $D=4$ or $D\ge 7$, and that at $D=4$ the map $T\to C$ has degree one onto one of the $384$ smooth quartics.
 \end{proof}
@@ -348,7 +348,7 @@ Let $f,g,h$ be nonconstant meromorphic functions on $\C$ satisfying $f^8+g^8+h^8
 \[
   \Omega_8(\phi) \;:=\; \frac{W(F_0^8,F_1^8,F_2^8)}{(F_0 F_1 F_2 F_3)^6} \;=\; \eta^{-2}\,\frac{W(f^8,g^8,h^8)}{(fgh)^6}.
 \]
-Then $\Omega_8(\phi)$ is a nonzero entire function satisfying $T(r,\Omega_8(\phi)) = m(r,\Omega_8(\phi)) = S(r,\phi)$. Outside the zero set $Z(\Omega_8(\phi))$ (which satisfies $N(r,1/\Omega_8(\phi))=S(r,\phi)$), every zero of $f,g,h$ is simple and isolated from the others, every pole of any one of $f,g,h$ is a common simple pole of all three, and $\phi(\C)$ misses all $48$ Fermat coordinate vertices $\bigcup_{0\le i<j\le 3}(\{X_i=X_j=0\}\cap S)$ (equivalently, the powered map $\Phi=[f^8:g^8:h^8:1]$ into the plane $X_0+X_1+X_2=X_3$ misses all six vertices of the four-line arrangement up to $S(r,\phi)$). On the elliptic curve parametrization \eqref{eq:model}, $\Omega_8$ is the nonzero constant $28672\,\ii\,\beta^4$.
+Then $\Omega_8(\phi)$ is a nonzero entire function satisfying $T(r,\Omega_8(\phi)) = m(r,\Omega_8(\phi)) = S(r,\phi)$. Outside the zero set $Z(\Omega_8(\phi))$ (which satisfies $N(r,1/\Omega_8(\phi))=S(r,\phi)$), every zero of $f,g,h$ is simple and isolated from the others, every pole of any one of $f,g,h$ is a common simple pole of all three, and $\phi(\C\setminus Z(\Omega_8(\phi)))$ misses all $48$ Fermat coordinate vertices $\bigcup_{0\le i<j\le 3}(\{X_i=X_j=0\}\cap S)$ (equivalently, the powered map $\Phi=[f^8:g^8:h^8:1]$ into the plane $X_0+X_1+X_2=X_3$ misses all six vertices of the four-line arrangement up to $S(r,\phi)$). On the elliptic curve parametrization \eqref{eq:model}, $\Omega_8$ is the nonzero constant $28672\,\ii\,\beta^4$.
 \end{proposition}
 
 \begin{proof}
@@ -368,23 +368,23 @@ After cancellation, the determinant is polynomial in the ratios and their first 
 
 \subsection{The exponent threshold and prior literature}\label{subsec:threshold}
 
-For completeness, the classical exclusion for $n\ge 9$ follows succinctly from Cartan's second main theorem \cite{C}. For any putative nonconstant meromorphic solution at $n\ge 9$, the map $\Phi=[f^n:g^n:h^n:1]$ into the zero-sum plane $X_0+X_1+X_2=X_3$ is linearly nondegenerate by the plane Fermat Picard obstruction. If $\Phi$ were rational, $f,g,h$ would be rational and excluded by Lemma~\ref{lem:wr} on $\PP^1$. Otherwise, the four coordinate lines $L_j$ are in general position in $\PP^2$ and every pullback multiplicity is divisible by $n$, so Cartan's second main theorem truncated at level $2$ gives, outside the exceptional set of $r$,
+The classical exclusion for $n\ge 9$ follows from Cartan's second main theorem \cite{C}. For any putative nonconstant meromorphic solution at $n\ge 9$, the map $\Phi=[f^n:g^n:h^n:1]$ into the zero-sum plane $X_0+X_1+X_2=X_3$ is linearly nondegenerate by the plane Fermat Picard obstruction. If $\Phi$ were rational, $f,g,h$ would be rational and excluded by Lemma~\ref{lem:wr} on $\PP^1$. Otherwise, the four coordinate lines $L_j$ are in general position in $\PP^2$ and every pullback multiplicity is divisible by $n$, so Cartan's second main theorem truncated at level $2$ gives, outside the exceptional set of $r$,
 \[
   T_\Phi(r) \;\le\; \sum_{j=0}^3 N_\Phi^{[2]}(r,L_j) + o(T_\Phi(r)) \;\le\; \frac{8}{n}\,T_\Phi(r) + o(T_\Phi(r)),
 \]
 impossible for $n\ge 9$. Thus $n=8$ is the sharp upper threshold. Note that Cartan's inequality does not decide $n=7$, where truncation level $2$ yields $\frac{8}{7}>1$.
 
-Theorem~\ref{th:ex} exhibits explicit transcendental meromorphic solutions at $n=8$ and is therefore incompatible with the nonexistence claims at $n=8$ in \cite[Theorem~1.2]{NY} and \cite[Theorem~8]{LYK}. For the convenience of specialists, we record where those two arguments break down:
+Theorem~\ref{th:ex} exhibits explicit transcendental meromorphic solutions at $n=8$ and is therefore incompatible with the nonexistence claims at $n=8$ in \cite[Theorem~1.2]{NY} and \cite[Theorem~8]{LYK}. We record the points at issue in the cited preprint versions.
 \begin{enumerate}
 \item In Ng and Yeung \cite[p.~12]{NY}, the final step of the proof of Theorem~1.2 applies the entire-function estimate $T(r,w')\le (1+\eps)T(r,w)$ to meromorphic functions $w$ with poles ($f$ and $g'$). For a nonconstant elliptic function $w$ with simple poles---such as $f,g,h$ in Theorem~\ref{th:ex}---one has $N(r,w')=2N(r,w)$, so $T(r,w')/T(r,w)\to 2$ (and $T(r,g'')/T(r,g)\to 3$) by tiling disks of radius $r$ with period parallelograms in the Ahlfors--Shimizu formula. Restoring those pole contributions replaces their $6T\le (4+\eps)T$ contradiction with the satisfied inequality $6T\le 7T+S(r)$.
-\item In Li, Yi, and Korhonen \cite[p.~31, (121)--(122)]{LYK}, the Pang--Zalcman rescaled family $\widetilde{f}_m$ satisfies $|\widetilde{f}_m|\le \frac{3}{2}|z_{n_0}|$ throughout the fixed open unit disk, with $z_{n_0}$ fixed independent of $m$. By Montel's theorem, $\{\widetilde{f}_m\}$ is holomorphic and normal on the unit disk, so the subsequent assertion of nonnormality at the origin does not follow (nonnormality prior to a varying rescaling need not persist after rescaling).
+\item In Li, Yi, and Korhonen \cite[p.~31, (121)--(122)]{LYK}, the functions $\widetilde{f}_m$ obtained by rescaling the disks satisfy $|\widetilde{f}_m|\le \frac{3}{2}|z_{n_0}|$ throughout the fixed open unit disk, with $z_{n_0}$ fixed independent of $m$. By Montel's theorem, this locally bounded family of holomorphic functions is normal on the unit disk, so the subsequent assertion of nonnormality at the origin does not follow (nonnormality prior to a varying rescaling need not persist after rescaling).
 \end{enumerate}
 
 % ============================================================================
 \section{Formal verification in Lean~4}\label{sec:lean}
 % ============================================================================
 
-The formalization uses Lean~4 (\texttt{leanprover/lean4:v4.35.0}) and \texttt{Mathlib}~\texttt{v4.35.0} at commit \texttt{56a005855e}. The complex-analytic proof of existence for $n=8$ assumes no external conjectures, period-lattice existence axioms, or uniformization hypotheses. The source is available at \url{https://github.com/gdroguski/gundersen-8}. Zenodo archives the releases under the concept DOI \href{https://doi.org/10.5281/zenodo.25307925}{\texttt{10.5281/zenodo.25307925}}.
+The formalization uses Lean~4 (\texttt{leanprover/lean4:v4.35.0}) and \texttt{Mathlib}~\texttt{v4.35.0} at commit \texttt{56a005855e}. The complex-analytic proof of existence for $n=8$ assumes no external conjectures, period-lattice existence axioms, or uniformization hypotheses. The \href{https://github.com/gdroguski/gundersen-8/tree/v1.0.4}{repository for this version} contains the proof files and build instructions. Zenodo archives the releases under the concept DOI \href{https://doi.org/10.5281/zenodo.25307925}{\texttt{10.5281/zenodo.25307925}}.
 
 \begin{enumerate}
 \item \textbf{Global meromorphic existence in normal form.} The proofs in \texttt{lean-standalone/\allowbreak Gundersen.lean} and \texttt{Solution.lean} use no \texttt{sorry}. The four \texttt{sorry} placeholders belong to the separate specification \texttt{Challenge.lean}, which the solution does not import. As in Appendix~\ref{app:analytic}, the six-module library (\texttt{Octic}, \texttt{Doubling}, \texttt{Local\allowbreak Curve}, \texttt{Continuation}, \texttt{Curve\allowbreak Functions}, \texttt{Gundersen}) constructs a noncritical multiplier-$(-2)$ fixed point $c_0\notin\{6,-1\}$ of the rational duplication map $R(x)$ on $y^2=x^3-59x+138$, inverts a local holomorphic elliptic integral primitive to obtain a contraction germ $R(g(-z/2))=g(z)$, glues the rescaled iterates $R^{\circ j}(g((-2)^{-j}z))$ to global meromorphic functions $(X,Y)$ on $\C$, passes to \texttt{Mathlib}'s normal representatives \texttt{Meromorphic\allowbreak NFOn}, and proves \texttt{Gundersen8.\allowbreak meromorphic\_\allowbreak eight}:
@@ -395,11 +395,11 @@ The formalization uses Lean~4 (\texttt{leanprover/lean4:v4.35.0}) and \texttt{Ma
 \end{itemize}
 The companion theorem \texttt{Gundersen8.\allowbreak meromorphic\_\allowbreak eight\_\allowbreak regular\_\allowbreak witness} directly extracts two simultaneous analytic points $z,w\in\C$ where $f(z)\ne f(w)$, $g(z)\ne g(w)$, and $h(z)\ne h(w)$.
 \item \textbf{Algebraic and finite character certificates.} The proofs in \texttt{Solution.lean} use the results in \texttt{lean-standalone/\allowbreak Octic.lean} ($0$ \texttt{sorry}). For every field $K$ of characteristic zero, the two theorems \texttt{Gundersen8.\allowbreak quadrics\_\allowbreak and\_\allowbreak gradients} and \texttt{Gundersen8.\allowbreak weierstrass\_\allowbreak octic\_\allowbreak and\_\allowbreak distinct\_\allowbreak points} prove the split octic identity $a^8+b^8=c^8+d^8$, linear independence of the two quadric gradients at every nonzero projective point of $E_\theta$, the affine eighth-power identity on $y^2=x^3-59x+138$, and value separation at $(-1,14)$ and $(13,28\beta^4)$. In addition, \texttt{Octic.\allowbreak character\_\allowbreak inequality} and \texttt{Octic.\allowbreak sextic\_\allowbreak character\_\allowbreak bounds} verify by kernel reduction (\texttt{decide +kernel}) both the Proposition~\ref{prop:forcing} bound $4A_\alpha+3B_\alpha+12F_\alpha\ge 3$ and all six Appendix~\ref{app:six} character bounds \textup{(D1)}, \textup{(D2)}, \textup{(S1)}--\textup{(S4)} across every primitive character of $S$.
-\item \textbf{Independent multi-kernel verification:} Every target theorem depends solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (zero \texttt{sorry}, zero \texttt{native\_decide}) and is verified against \texttt{Challenge.lean} by \texttt{leanchecker}, \texttt{Comparator}, and the independent Lean kernels \texttt{con-ron} and \texttt{nanoda} (\href{https://github.com/gdroguski/gundersen-8/actions/runs/49919604877}{\texttt{github.com/\allowbreak gdroguski/\allowbreak gundersen-8/\allowbreak actions/\allowbreak runs/\allowbreak 49919604877}}). Double periodicity, linear independence of the eighth powers, the geometric setup of the $384$-curve classification and degree-six exclusion, and Proposition~\ref{prop:omega8} remain written mathematical proofs in this manuscript, complemented by standalone symbolic checks in \texttt{verification/}.
+\item \textbf{Scope of verification.} The \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314\&version=1}{Palomar entry} and its \href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50312890744}{verification run} record the comparison of the four \texttt{Gundersen8} statements in \texttt{Challenge.lean} with \texttt{Solution.lean} by Comparator, with checks by Lean, \texttt{con-ron} and \texttt{nanoda}. The four proofs use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The character certificates in the preceding paragraph are separate Lean checks. Double periodicity, linear independence of the eighth powers, the geometric arguments for the classification and the degree-six exclusion, and Proposition~\ref{prop:omega8} are proved in the manuscript. The directory \texttt{verification/} contains supplementary symbolic checks.
 \end{enumerate}
 
 \section*{Acknowledgments}
-This work was developed with substantial AI assistance from OpenAI Codex and Google Gemini in mathematical exploration, proof engineering, formalization in Lean~4, and adversarial review. Independent specialist scrutiny of the geometric classification in Sections~\ref{sec:force}--\ref{sec:reconstruct} and Appendix~\ref{app:six} is warmly welcomed.
+During my work on Erd\H{o}s Problem~\#324, I used Google Gemini to investigate elliptic curves on the Fermat octic. It proposed the pair of quadrics in \eqref{eq:pair} and the formulas in \eqref{eq:model}. A separate review with OpenAI Codex identified the connection to Gundersen's question. I directed the subsequent investigation and used both tools extensively in developing and checking the arguments, preparing the manuscript and formalizing results in Lean~4.
 
 % ============================================================================
 \appendix
@@ -431,9 +431,9 @@ obtained by averaging the four odd powers of $\zeta_8$; for $[\sigma u]$, multip
 \subsection*{Case 1: Double-sign stabilizer}
 Suppose $0044$ stabilizes $C$. The invariant coordinate ratios $x=X_0/X_1$ and $y=X_2/X_3$ descend to degree-$3$ morphisms on the elliptic quotient $E/\langle 0044\rangle$. Their joint image $\Gamma\subset\PP^1\times\PP^1$ has bidegree $(3,3)$ unless $x$ and $y$ differ by a M\"obius transformation; in the latter case, the surface equation and disjointness of coordinate zeros force that M\"obius map to permute the eight roots of $z^8=-1$. Writing $y=(ax+b)/(cx+d)$, we get $1+y^8=\lambda(1+x^8)/(cx+d)^8$ for some $\lambda\ne0$. The surface equation gives $X_3^8=-\lambda^{-1}(cX_0+dX_1)^8$, so $X_3$ is proportional to $cX_0+dX_1$, contradicting Lemma~\ref{lem:plane}.
 
-At every point $(x_*,y_*)$ of $\Gamma$ in the $8\times 8$ grid $\{x^8=-1,\;y^8=-1\}$, $(1+x^8)/(1+y^8)=-(X_3/X_1)^8$ is a unit on $E$ (no coordinate vanishes over the grid), so $x-x_*$ and $y-y_*$ have equal valuation along every branch of the normalization of $\Gamma$. Since a branch's intersection multiplicity with the grid point is at least the minimum of those two valuations, the sum of local multiplicities of $\Gamma$ across the $64$ grid points is at least $8\cdot 3 = 24$. Because $\sigma$ fixes the grid pointwise, $\sigma\Gamma\ne\Gamma$ would force $\Gamma\cdot\sigma\Gamma\ge 24$, contradicting $(3,3)\cdot(3,3)=18$. Hence $\sigma\Gamma=\Gamma$.
+At every point $(x_*,y_*)$ of $\Gamma$ in the $8\times 8$ grid $\{x^8=-1,\;y^8=-1\}$, $(1+x^8)/(1+y^8)=-(X_3/X_1)^8$ is a unit on $E$ (no coordinate vanishes over the grid), so $x-x_*$ and $y-y_*$ have equal valuation along every branch of the normalization of $\Gamma$. The multiplicity of each branch equals the smaller of those two valuations, as one sees by cutting with a general line in local coordinates. For each of the eight choices of $x_*$ the zero divisor of $x-x_*$ has degree three on the normalization, and the surface equation forces $y^8=-1$ there. Thus the sum of multiplicities at the grid points is $8\cdot3=24$. Because $\sigma$ fixes the grid pointwise, $\Gamma$ and $\sigma\Gamma$ have the same multiplicity at each grid point. If the curves were distinct, their local intersection number would be at least the product of those multiplicities, so $\Gamma\cdot\sigma\Gamma\ge 24$, contradicting $(3,3)\cdot(3,3)=18$. Hence $\sigma\Gamma=\Gamma$.
 
-Over the dense open locus where $x,y$ and $1+x^8,1+y^8$ are nonzero and finite, $(x,y)$ determines $[X_0:X_1:X_2:X_3]\in S$ up to the $8$-element cyclic group generated by $q=0011$. Thus $\sigma C = q^a C$ for some $a$; since $\sigma^2 C=C$, $q^{2a}\in\operatorname{Stab}_G(C)=\{1,0044\}$, leaving $\sigma C=C$ or $\sigma C=g_{0022}C$.
+Over the dense open locus where $x,y$ and $1+x^8,1+y^8$ are nonzero and finite, $(x,y)$ determines $[X_0:X_1:X_2:X_3]\in S$ up to the $8$-element cyclic group generated by $q=0011$. The inverse image of that open part of $\Gamma$ is covered by the finitely many $q$-translates of $C$. Irreducibility therefore gives $\sigma C = q^a C$ for some $a$. Since $\sigma^2 C=C$, $q^{2a}\in\operatorname{Stab}_G(C)=\{1,0044\}$, leaving $\sigma C=C$ or $\sigma C=g_{0022}C$.
 
 Let $P$ be the order-$8$ group preserving the unordered partition $\{0,1\}\mid\{2,3\}$. Every character occurring in $v$ satisfies $2\mid(\alpha_2+\alpha_3)$.
 \begin{itemize}
@@ -457,7 +457,7 @@ The invariant morphism $[X_0:X_1:X_2]$ factors through the elliptic quotient $E/
 \[
   C \;=\; \{B(X_0,X_1,X_2)=0,\quad Q := X_3^2 - A(X_0,X_1,X_2)=0\}
 \]
-as a scheme-theoretic $(3,2)$ complete intersection. Thus $Q$ is the unique quadric containing $C$, $p_a(C)=4$, and $N=45/2$.
+as a scheme-theoretic $(3,2)$ complete intersection. Indeed, the cubic cone is integral and the monic quadric cuts it in degree six. The intersection contains $C$ of degree six and has no embedded components, which proves the equality. Thus $Q$ is the unique quadric containing $C$, $p_a(C)=4$, and $N=45/2$.
 
 On $E$, the six simple zeros of $X_3$ pair up over the three points of $\{B=A=0\}\subset\PP^2$; each pair maps to the same point of $S\cap\{X_3=0\}$, creating three double points of $C$ fixed by $q$, so $C\cdot q^a C\ge 3\cdot 4=12$ whenever $4\nmid a$. Moreover, for any curve $C'\ne C$ preserved by $s$, pulling $C'$ back to $E$ gives an $s$-invariant divisor under a free involution, so $C\cdot C'$ is even.
 
@@ -486,7 +486,7 @@ Now consider the four curves $\sigma q^a C$ ($0\le a\le 3$): they are pairwise d
 \]
 Here $C\cdot\sigma C=0$, while $C\cdot\sigma q C = C\cdot\sigma q^3 C$ is even (by $s$-invariance, symmetry, and inversion on classes), whence $C\cdot\sigma r C\equiv 2\pmod 4$. Combined with $C\cdot\sigma r C\ge 12$, this forces $C\cdot\sigma r C\ge 14 > 12 = C\cdot 2H$.
 
-If the quadric $Q=\{X_3^2-A=0\}$ did not contain $\sigma r C$, its section on $S$ would have intersection number $12$ with $\sigma r C$, whereas its component $C$ alone contributes at least $14$. Thus $\sigma r C\subset Q$. Since $r$ multiplies $X_3$ by $\ii$, we have $\sigma r C=\{\sigma B=0,\ X_3^2+\sigma A=0\}$ in $\PP^3$. Like $C$, this curve lies on a unique quadric. Comparing the equations normalized to have $X_3^2$ coefficient one gives $\sigma A=-A$. Note that $Q$ contains no Fermat line of $S$: every Fermat line is fixed by $\sigma$, so it would lie in the set-theoretic intersection $Q\cap\sigma Q = \{X_3=A=0\}$, whereas $S\cap\{X_3=0\}$ is a smooth plane octic containing no lines. Finally, $X_0^8+X_1^8+X_2^8+A^4$ vanishes identically on both $\{B=0\}$ and $\{\sigma B=0\}$ (which are defined by nonproportional forms $B$ and $\sigma B$ since $\sigma r C\ne C$), leaving a residual quadratic factor $R(X_0,X_1,X_2)$ of degree $2$. Since $Q$ is monic in $X_3$ and $R$ is independent of $X_3$, $\{Q=R=0\}\subset S$ is a $(2,2)$ complete intersection of degree $4$ and arithmetic genus $1$, preserved by $s$. It has no component of degree $1$ or $2$ since $Q$ contains no line of $S$ and Lemma~\ref{lem:wr} excludes conics. It is therefore integral. The same lemma excludes rational normalization, so the curve is smooth of genus $1$. Yet $s=0004$ fixes its four points in $\{X_3=0\}$, contradicting freeness.
+If the quadric $Q=\{X_3^2-A=0\}$ did not contain $\sigma r C$, its section on $S$ would have intersection number $12$ with $\sigma r C$, whereas its component $C$ alone contributes at least $14$. Thus $\sigma r C\subset Q$. Since $r$ multiplies $X_3$ by $\ii$, we have $\sigma r C=\{\sigma B=0,\ X_3^2+\sigma A=0\}$ in $\PP^3$. Like $C$, this curve lies on a unique quadric. Comparing the equations normalized to have $X_3^2$ coefficient one gives $\sigma A=-A$. Every line on $S$ is a Fermat line, since the coordinate restrictions must cancel in proportional pairs by the Vandermonde argument of Section~\ref{sec:wr}. The quadric $Q$ contains no such line. Indeed, any such line is fixed by $\sigma$, so it would lie in the set-theoretic intersection $Q\cap\sigma Q = \{X_3=A=0\}$, whereas $S\cap\{X_3=0\}$ is a smooth plane octic containing no lines. Finally, $X_0^8+X_1^8+X_2^8+A^4$ vanishes identically on both $\{B=0\}$ and $\{\sigma B=0\}$ (which are defined by nonproportional forms $B$ and $\sigma B$ since $\sigma r C\ne C$), leaving a residual quadratic factor $R(X_0,X_1,X_2)$ of degree $2$. Since $Q$ is monic in $X_3$ and $R$ is independent of $X_3$, $\{Q=R=0\}\subset S$ is a $(2,2)$ complete intersection of degree $4$ and arithmetic genus $1$, preserved by $s$. It has no component of degree $1$ or $2$ since $Q$ contains no line of $S$ and Lemma~\ref{lem:wr} excludes conics. It is therefore integral. The same lemma excludes rational normalization, so the curve is smooth of genus $1$. Yet $s=0004$ fixes its four points in $\{X_3=0\}$, contradicting freeness.
 
 \subsection*{Verification of the six character inequalities}
 For \textup{(D1)}, \textup{(D2)}, and \textup{(S1)}--\textup{(S3)}, evaluate the character eigenvalue of the displayed bracket combination; for \textup{(S4)}, evaluate the right-hand side minus $[\sigma 0002]$. Across all $175$ primitive characters \eqref{eq:chars} satisfying the stated support conditions, the exact eigenvalues (with multiplicities in parentheses) are:
@@ -551,19 +551,19 @@ The algebraic octic identity $c^8+d^8=a^8+b^8$ and $\eta^8=-1$ give $f^8+g_{\mat
 H.~Cartan, \emph{Sur les z\'eros des combinaisons lin\'eaires de $p$ fonctions holomorphes donn\'ees}, Mathematica (Cluj) \textbf{7} (1933), 5--31.
 
 \bibitem[DM]{DM}
-V.~Di~Gennaro and G.~Marini, \emph{On the genus of projective curves not contained in hypersurfaces of given degree, II}, Rend.\ Circ.\ Mat.\ Palermo~(2), \arx{2408.03715}.
+V.~Di~Gennaro and G.~Marini, \emph{On the genus of projective curves not contained in hypersurfaces of given degree, II}, Rend.\ Circ.\ Mat.\ Palermo~(2) \textbf{74} (2025), article~35, \doi{10.1007/s12215-024-01136-x}, \arx{2408.03715}.
 
 \bibitem[G]{G}
-G.~G. Gundersen, \emph{Research questions on meromorphic functions and complex differential equations}, Comput.\ Methods Funct.\ Theory \textbf{17} (2017), no.~2, 195--209, \doi{10.1007/s40315-016-0178-9}; preprint \arx{1509.02225}.
+G.~G. Gundersen, \emph{Research questions on meromorphic functions and complex differential equations}, Comput.\ Methods Funct.\ Theory \textbf{17} (2017), no.~2, 195--209, \doi{10.1007/s40315-016-0178-7}; preprint \arx{1509.02225}.
 
 \bibitem[GS]{GS}
-D.~Gvirtz-Chen and A.~N. Skorobogatov, \emph{Surfaces defined by pairs of polynomials}, J.\ Eur.\ Math.\ Soc.\ (JEMS), \doi{10.4171/JEMS/1696}, \arx{2305.08632}.
+D.~Gvirtz-Chen and A.~N. Skorobogatov, \emph{Surfaces defined by pairs of polynomials}, J.\ Eur.\ Math.\ Soc.\ (JEMS), published online 2025, \doi{10.4171/JEMS/1696}, \arx{2305.08632}.
 
 \bibitem[HL]{HL}
-W.~K. Hayman and E.~F. Lingham, \emph{Research Problems in Function Theory}, fiftieth anniversary ed., Problem Books in Mathematics, Springer, 2019, \arx{1809.07200}.
+W.~K. Hayman and E.~F. Lingham, \emph{Research Problems in Function Theory}, fiftieth anniversary ed., Problem Books in Mathematics, Springer, 2019, \doi{10.1007/978-3-030-25165-9}, \arx{1809.07200}.
 
 \bibitem[I]{I}
-K.~Ishizaki, \emph{A note on the functional equation $f^n+g^n+h^n=1$ and some complex differential equations}, Comput.\ Methods Funct.\ Theory \textbf{2} (2002), no.~1, 67--85, \doi{10.1007/BF03321010}.
+K.~Ishizaki, \emph{A note on the functional equation $f^n+g^n+h^n=1$ and some complex differential equations}, Comput.\ Methods Funct.\ Theory \textbf{2} (2003), no.~1, 67--85, \doi{10.1007/BF03321010}.
 
 \bibitem[J]{J}
 R.~Jumagulov, \emph{Galois-invariant N\'eron--Severi ranks of Fermat surfaces over number fields: a Galois module, closed forms, a threshold, and exact tables}, 2026, \arx{2607.17387}.
@@ -575,10 +575,10 @@ X.-M. Li, H.-X. Yi, and R.~Korhonen, \emph{On existence questions for the functi
 T.-W. Ng and S.-K. Yeung, \emph{Entire holomorphic curves on a Fermat surface of low degree}, 2016, \arx{1612.01290v2}.
 
 \bibitem[R]{R}
-G.~Roguski, \emph{Degree-nine polynomial Sidon sets, diagonal rational pair injections, and higher-order sum uniqueness}, 2026, \doi{10.5281/zenodo.25206448}, \url{https://github.com/gdroguski/erdos-324}.
+G.~Roguski, \emph{Degree-nine polynomial Sidon sets, diagonal rational pair injections, and higher-order sum uniqueness}, 2026, \doi{10.5281/zenodo.25206448}, \href{https://github.com/gdroguski/erdos-324/tree/v1.0.0}{source of the cited version}.
 
 \bibitem[SSvL]{SSvL}
-M.~Sch\"utt, T.~Shioda, and R.~van~Luijk, \emph{Lines on Fermat surfaces}, J.\ Number Theory \textbf{130} (2010), no.~9, 1939--1963, \doi{10.1016/j.jnt.2010.03.007}, \arx{0812.2377}.
+M.~Sch\"utt, T.~Shioda, and R.~van~Luijk, \emph{Lines on Fermat surfaces}, J.\ Number Theory \textbf{130} (2010), no.~9, 1939--1963, \doi{10.1016/j.jnt.2010.01.008}, \arx{0812.2377}.
 
 \end{thebibliography}
 

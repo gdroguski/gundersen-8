@@ -3,24 +3,24 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25307925-007ec6)](https://doi.org/10.5281/zenodo.25307925) [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8544--3373-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8544-3373) [![Palomar Registry](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000314.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314&version=1)
 
 **Author:** Grzegorz Roguski ([ORCID `0009-0005-8544-3373`](https://orcid.org/0009-0005-8544-3373) · `g.d.roguski@gmail.com`)  
-**Paper:** [`paper/gundersen_8.pdf`](paper/gundersen_8.pdf) ([LaTeX source](paper/gundersen_8.tex)) · [Release v1.0.3](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3) · [Zenodo archive](https://doi.org/10.5281/zenodo.25307925)\
+**Paper:** [`paper/gundersen_8.pdf`](paper/gundersen_8.pdf) ([LaTeX source](paper/gundersen_8.tex)) · [Release v1.0.4](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.4) · [Zenodo PDF edition](https://doi.org/10.5281/zenodo.25307925)\
 **Lean 4 Formalization:** [`lean-standalone/`](lean-standalone/) (self-contained `Mathlib` `v4.35.0` package, **unconditional proofs**, no `sorry` in the proof modules · [Palomar Registry `PALOMAR-2026-12-19-000314`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000314&version=1) · [dual-kernel + `Comparator` run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50312890744) · [repo CI run](https://github.com/gdroguski/gundersen-8/actions/runs/49919604877)) · [`verification/`](verification/) (reproducible Python symbolic & character checks)
 
 ---
 
 ## Overview
 
-In 2015–2017, Gary G. Gundersen ([*Comput. Methods Funct. Theory* **17** (2017), 195–209, Question 3.1](https://doi.org/10.1007/s40315-016-0178-9); preprint [`arXiv:1509.02225`](https://arxiv.org/abs/1509.02225), Question 3.3; see also [Hayman–Lingham, Update 2.26](https://arxiv.org/abs/1809.07200)) posed the open problem of whether the functional equation
+In 2015–2017, Gary G. Gundersen ([*Comput. Methods Funct. Theory* **17** (2017), 195–209, Question 3.1](https://doi.org/10.1007/s40315-016-0178-7); preprint [`arXiv:1509.02225`](https://arxiv.org/abs/1509.02225), Question 3.3; see also [Hayman–Lingham, Update 2.26](https://arxiv.org/abs/1809.07200)) posed the open problem of whether the functional equation
 
 $$f^n + g^n + h^n = 1$$
 
 admits three nonconstant meromorphic solutions on the complex plane $\mathbb{C}$ for $n = 7$ or $n = 8$. Meromorphic solutions were known for $n \le 6$ and classically impossible for $n \ge 9$ by Cartan's second main theorem, while two subsequent preprints ([Ng–Yeung, `arXiv:1612.01290v2`](https://arxiv.org/abs/1612.01290v2) and [Li–Yi–Korhonen, `arXiv:2411.01509v6`](https://arxiv.org/abs/2411.01509v6)) claimed nonexistence at $n = 8$.
 
-This repository contains the manuscript, standalone Lean 4 formal proof, and Python verification scripts **settling the $n = 8$ case affirmatively and unconditionally** (leaving $n = 7$ as the sole open meromorphic exponent):
+The manuscript answers the **$n = 8$ case affirmatively**. The repository includes an unconditional Lean 4 existence proof and three Python verification scripts. The case $n = 7$ remains outside this result.
 
 1. **Affirmative elliptic solution at $n = 8$ (§1 & Appendix B):** For $\theta^4 = 2$ and $\eta^8 = -1$, the quadric pair $a^2 + b^2 = \theta cd$, $c^2 + d^2 = \theta ab$ cuts out a smooth connected elliptic space quartic $E_\theta$ of $j$-invariant $11090466/2401$ on the split Fermat octic $S : a^8 + b^8 = c^8 + d^8 \subset \mathbb{P}^3_{\mathbb{C}}$, parameterized explicitly on $y^2 = x^3 - 59x + 138$ via $x = \wp(z; 236, -552)$ and $y = \frac{1}{2}\wp'(z; 236, -552)$. Pulling back $(a/d, b/d, \eta c/d)$ yields nonconstant doubly periodic meromorphic functions on $\mathbb{C}$ satisfying $f^8 + g^8 + h^8 = 1$, attaining Cartan's sharp ceiling $n \le 8$.
 2. **Complete classification of the $384$ elliptic quartics on $S_8$ and pole-degree gap (§§2–4 & Appendix A):** On any common torus, Wronskian rigidity and plane-section node bounds force equal reduced pole divisors of degree $D = 4$ or $D \ge 7$ (excluding both $D = 5$ and $D = 6$). Using a Galois-twisted Néron–Severi character average, we prove that $S(\mathbb{C})$ contains **exactly $384$ integral quartics of geometric genus one**, all smooth in a single coordinate-symmetry orbit, and that none has a point over $\mathbb{Q}^{\mathrm{ab}}$.
-3. **General meromorphic solutions & Wronskian $2$-jet invariant (§5):** Every algebraically degenerate meromorphic solution factors through a torus via an entire function $u$ (and has image in the $384$ quartics whenever $\deg C \le 6$), while for *every* nonconstant meromorphic solution at $n = 8$—without assuming periodicity or algebraic degeneracy—the untwisted Wronskian $2$-jet $\Omega_8(\phi) = W(F_0^8, F_1^8, F_2^8)/(F_0 F_1 F_2 F_3)^6$ is a nonzero entire small function satisfying $T(r, \Omega_8) = S(r, \phi)$. Outside $Z(\Omega_8)$, where $N(r, 1/\Omega_8) = S(r, \phi)$, all zeros of $f, g, h$ are simple and disjoint, all poles are common simple poles, and $\phi(\mathbb{C})$ avoids all **$48$ Fermat coordinate vertices** $\lbrace X_i = X_j = 0 \rbrace \cap S$ (the preimages of the $6$ vertices of the four-line arrangement in $\mathbb{P}^2$). Section 5.3 also pinpoints the exact steps where the two prior nonexistence arguments fail.
+3. **General meromorphic solutions & Wronskian $2$-jet invariant (§5):** Every algebraically degenerate meromorphic solution factors through a torus via an entire function $u$ (and has image in the $384$ quartics whenever $\deg C \le 6$), while for every solution in three nonconstant meromorphic functions at $n = 8$—without assuming periodicity or algebraic degeneracy—the untwisted Wronskian $2$-jet $\Omega_8(\phi) = W(F_0^8, F_1^8, F_2^8)/(F_0 F_1 F_2 F_3)^6$ is a nonzero entire small function satisfying $T(r, \Omega_8) = S(r, \phi)$. Outside $Z(\Omega_8)$, where $N(r, 1/\Omega_8) = S(r, \phi)$, all zeros of $f, g, h$ are simple and disjoint, all poles are common simple poles, and $\phi(\mathbb{C})$ avoids all **$48$ Fermat coordinate vertices** $\lbrace X_i = X_j = 0 \rbrace \cap S$ (the preimages of the $6$ vertices of the four-line arrangement in $\mathbb{P}^2$). Section 5.3 also pinpoints the exact steps where the two prior nonexistence arguments fail.
 4. **Unconditional Lean 4 formal proof on $\mathbb{C}$ (§6 & `lean-standalone/`):** Without assuming any external conjecture, period-lattice existence theorem, or uniformization axiom, [`lean-standalone/`](lean-standalone/) constructs global normal-form meromorphic functions $f, g, h : \mathbb{C} \to \mathbb{C}$ satisfying $f^8 + g^8 + h^8 = 1$ via analytic continuation of a rational duplication contraction on $y^2 = x^3 - 59x + 138$, verified by `leanchecker`, `Comparator`, `con-ron`, and `nanoda`.
 
 ---
@@ -126,17 +126,17 @@ python3 -EB verification/check_six.py
 
 ## Citation
 
-The [release page](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3) identifies this revision. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25307925) resolves to the latest archived release. For a citation pinned to a single archive, use its version DOI from Zenodo.
+The [release page](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.4) identifies this revision. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25307925) resolves to the latest archived release. For a citation pinned to a single archive, use its version DOI from Zenodo.
 
 ```bibtex
 @misc{roguski2026gundersen8,
   author       = {Roguski, Grzegorz},
   title        = {Elliptic solutions at exponent eight and the 384 quartics on the {F}ermat octic},
-  version      = {v1.0.3},
+  version      = {v1.0.4},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25307925},
-  url          = {https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3}
+  url          = {https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.4}
 }
 ```
 
@@ -144,4 +144,4 @@ The [release page](https://github.com/gdroguski/gundersen-8/releases/tag/v1.0.3)
 
 ## License & Attribution
 
-Licensed under the [Apache License 2.0](LICENSE). This work was developed with substantial AI assistance from OpenAI Codex and Google Gemini in mathematical exploration, writing, formalization, and adversarial review; [`lean-standalone/formalization.yaml`](lean-standalone/formalization.yaml) records full provenance metadata, and independent specialist review is welcome.
+Licensed under the [Apache License 2.0](LICENSE). Grzegorz Roguski directed the research. Google Gemini proposed the two quadrics and explicit Weierstrass formulas during work on Erdős Problem #324. A separate review with OpenAI Codex identified the connection to Gundersen's question. Both tools contributed substantially to the subsequent proofs, writing, Lean formalization and checking. See the [formalization metadata](lean-standalone/formalization.yaml) for details. Independent specialist review is welcome.

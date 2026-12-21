@@ -2,8 +2,8 @@ cff-version: "1.2.0"
 title: "Elliptic solutions at exponent eight and the 384 quartics on the Fermat octic"
 message: "Please cite this project and specify the release or commit you used."
 type: software
-version: "v1.0.3"
-date-released: 2026-12-20
+version: "v1.0.4"
+date-released: "2026-12-21"
 authors:
   - family-names: Roguski
     given-names: Grzegorz
@@ -26,19 +26,21 @@ keywords:
   - "Lean 4"
   - "Formal verification"
 abstract: >-
-  This repository contains the manuscript, standalone Lean 4.35.0 formal
-  verification, and Python verification scripts resolving the exponent-eight
-  case of Gundersen's open question affirmatively: we exhibit three nonconstant
-  elliptic functions on the complex plane whose eighth powers sum to one,
-  attaining Cartan's sharp upper bound for meromorphic solutions of
-  f^n + g^n + h^n = 1. The manuscript proves that the complex Fermat octic
-  contains exactly 384 integral geometric-genus-one quartics in one symmetry
-  orbit (none with points over Q^ab), excludes common pole degrees five and
-  six, describes algebraically degenerate meromorphic solutions of image degree
-  at most six, and proves via the untwisted Wronskian 2-jet Omega_8 that outside
-  a small zero set every meromorphic solution at exponent eight has common
-  simple poles, disjoint simple zeros, and avoids all 48 Fermat coordinate
-  vertices. The accompanying Lean 4 package proves global meromorphic
-  existence on C unconditionally in Mathlib normal form via analytic
-  continuation of a rational duplication contraction, together with algebraic
-  quadric, Weierstrass, and finite character certificates.
+  We construct three nonconstant elliptic functions f, g, h on the complex plane
+  satisfying f⁸ + g⁸ + h⁸ = 1. This answers the exponent-eight case of Gundersen’s
+  question and attains Cartan’s upper bound for meromorphic solutions. The
+  construction uses the intersection of two explicit quadrics on the Fermat octic
+  a⁸ + b⁸ = c⁸ + d⁸.
+  On a common complex torus the pole divisors coincide and are reduced. The
+  minimum degree is four, and degrees five and six do not occur. The surface
+  contains exactly 384 integral quartics of geometric genus one. They are smooth,
+  form one orbit under coordinate symmetries and have no points over the maximal
+  abelian extension of the rationals. A Wronskian controls the exceptional zeros,
+  poles and intersections with the 48 coordinate vertices for general meromorphic
+  solutions.
+  The Lean 4.35.0 development proves meromorphic existence on the complex plane
+  without an external conjecture, and checks algebraic identities and finite
+  character bounds. The geometric classification and double periodicity are proved
+  in the manuscript. The project involved substantial AI assistance from Google
+  Gemini and OpenAI Codex, described in the acknowledgments and formalization
+  metadata.
